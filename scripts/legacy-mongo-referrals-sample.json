@@ -1,3 +1,0 @@
-[
-  { "userID": {"$oid": "64aa00000000000000000002"}, "referral_code": "BA5678", "is_active": true }
-]
