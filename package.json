@@ -1,0 +1,38 @@
+{
+  "name": "ddsa-backend",
+  "version": "0.34.0",
+  "private": true,
+  "description": "DDSA backend (self-build) — three processing models (PRPM, EBPM, CSPE) over one money spine. Ref: D-DEGREE/DDSA/2026/SBS-01.",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "test": "node test/e2e.js",
+    "check": "node -e \"require('./src/app')\"",
+    "docs": "node scripts/gen-openapi.js",
+    "test:client": "node test/client.smoke.js",
+    "setup": "node scripts/migrate.js && node scripts/seed.js",
+    "import:dry": "node scripts/import-legacy.js",
+    "import:legacy": "node scripts/import-legacy.js",
+    "typecheck": "tsc --noEmit --strict --target es2020 --module esnext --moduleResolution bundler --lib es2020,dom client/usage.ts",
+    "seed:demo": "node scripts/seed-demo.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.11.5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
